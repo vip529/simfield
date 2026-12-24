@@ -26,6 +26,20 @@ Start the guided run by braking car 0 for three ticks at tick 30. Fork at tick 3
 
 ## Build order and exit criteria
 
+Pair each stage with the [learning goals and journal](docs/learning/README.md). Before implementing a change, predict its behavior. At the end of the stage, record the smallest reproducible example, compare the outcome with the prediction and explain one design decision it informed.
+
+### Learning checkpoints
+
+| Stage | Evidence to add to the journal |
+| --- | --- |
+| 0 · Runtime | Diagram the Blood-to-browser buffer boundary. Record compiler and linker versions, snapshot comparisons and any WebAssembly blockers. |
+| 1 · Engine | Reproduce [the three-car example](docs/learning/001-moving-jam.md) in Blood. Reverse iteration order, compare results and explain why separate read and write buffers matter. |
+| 2 · Viewer | Compare the same tick at two rendering rates. Measure frame transfer separately from drawing and check interpolation at the ring boundary. |
+| 3 · Branches | Compare direct and restored runs at the same tick. Measure seek time and retained bytes for two checkpoint intervals. |
+| 4 · Demo | Compare memory layouts at equal density and matching outputs. Report repeated timings, variability and the bottleneck that most affects the user experience. |
+
+### Delivery milestones
+
 | Stage | Work | Exit check |
 | --- | --- | --- |
 | 0 · Runtime spike | Pin Blood and build a tiny native and WebAssembly tick function. Test browser loading, buffer transfer and deterministic arithmetic. | The same recipe produces equal state snapshots at ticks 0, 30 and 150. If browser compilation blocks progress, export native traces for viewer development. |
